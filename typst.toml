@@ -1,0 +1,11 @@
+[package]
+name = "heiafr-exam"
+version = "0.1.0"
+entrypoint = "src/heia-fr.typ"
+authors = ["Jacques Supcik <jacques.supcik@hefr.ch>"]
+license = "MIT"
+description = "Typst template for exams at HEIA-FR"
+
+[template]
+path = "template"
+entrypoint = "main.typ"
