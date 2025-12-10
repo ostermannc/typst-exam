@@ -33,6 +33,36 @@
   })
 }
 
+// Insert the content if solutions are shown, otherwise the filler
+#let if-solution-box(content, filler: block(height: 1fr, fillgrid())) = context {
+  let show_sol = show_solution.get()
+  if show_sol {
+    parbreak()
+    box(inset: 1em, width: 100%, stroke: olive, fill: olive.lighten(80%), text(content))
+    parbreak()
+  } else {
+    filler
+  }
+}
+
+#let if-solution(content, otherwise: none) = context {
+  let show_sol = show_solution.get()
+  if show_sol {
+    content
+  } else if otherwise != none {
+    otherwise
+  }
+}
+
+#let if-not-solution(content, otherwise: none) = context {
+  let show_sol = show_solution.get()
+  if not show_sol {
+    content
+  } else if otherwise != none {
+    otherwise
+  }
+}
+
 #let choice(correct: false, content) = context {
   let show_sol = show_solution.get()
   let cor = correct and show_sol
