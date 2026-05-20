@@ -1,4 +1,6 @@
-#import "@local/heiafr-exam:0.1.0": *
+//#import "@local/hessofr-exam:0.1.0": *
+#import "../../src/exam.typ": *
+
 #import "@preview/codelst:2.0.2": sourcecode
 
 #let p1 = part(
@@ -36,7 +38,17 @@
   ),
 )
 
+#let p3 = part(
+  [
+    #lorem(10) :
+  ],
+  points: 1,
+  solution: lorem(20),
+  filler: block(height: 1fr, fill-mill()),
+)
+
 #question([], title: [#lorem(3)], points: 0, parts: (
   p1,
   p2,
+  p3,
 ))

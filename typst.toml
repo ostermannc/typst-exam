@@ -1,10 +1,10 @@
 [package]
-name = "heiafr-exam"
+name = "hesso-exam"
 version = "0.1.0"
-entrypoint = "src/heia-fr.typ"
+entrypoint = "src/exam.typ"
 authors = ["Jacques Supcik <jacques.supcik@hefr.ch>"]
 license = "MIT"
-description = "Typst template for exams at HEIA-FR"
+description = "Typst template for exams at HES-SO"
 
 [template]
 path = "template"

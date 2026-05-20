@@ -1,4 +1,5 @@
-#import "@local/heiafr-exam:0.1.0": *
+// #import "@local/hessofr-exam:0.1.0": *
+#import "../../src/exam.typ": *
 #import "@preview/codelst:2.0.2": sourcecode
 #import "@preview/gentle-clues:1.2.0": warning
 
@@ -23,4 +24,5 @@
       ```
     ]
   ],
+  filler: block(height: 1fr, fill-lines()),
 )

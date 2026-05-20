@@ -1,40 +1,31 @@
-// Exam template for heia-fr
+// Exam template for hes-so
 // Author: Jacques Supcik
-// Copyright (c) 2025 Haute école d'ingénierie et d'architecture de Fribourg
+// Copyright (c) 2026 Haute école d'ingénierie et d'architecture de Fribourg
 // SPDX-License-Identifier: CC0-1.0
 
+#import "grid.typ": fill-grid as f-grid, fill-lines as f-lines, fill-mill as f-mill
 
 #let question_no = counter("question_no")
 #let show_solution = state("show_solution", false)
 #let grade_table = state("grade_table", (sum: 0, q: ()))
 #let labels = state("labels", (question: [Question], part: [Part], instructions: [Instructions], grades: [Barème]))
 
-#let heia_blue = rgb("#007CB7")
-#let heia_grey = rgb("#ACA39A")
 
-// Fills the given area with a grid of squares
-#let fillgrid(square_size: 4mm, stroke: 0.15mm + heia_blue.lighten(75%)) = {
-  layout(size => {
-    let columns = int(size.width / square_size)
-    let rows = int(size.height / square_size)
-    set line(
-      stroke: stroke,
-    )
-    let c = 0
-    while (c <= columns) {
-      place(line(start: (c * square_size, 0mm), end: (c * square_size, rows * square_size)))
-      c = c + 1
-    }
-    let r = 0
-    while (r <= rows) {
-      place(line(start: (0mm, r * square_size), end: (columns * square_size, r * square_size)))
-      r = r + 1
-    }
-  })
-}
+#let style = state("style", (
+  question_block_fill: blue.lighten(70%),
+  part_block_fill: gray.lighten(70%),
+  grid_line_stroke: 0.15mm + blue.lighten(75%),
+))
+
+#let fill-grid(square_size: 5mm) = context (f-grid(square_size: square_size, stroke: style.get().grid_line_stroke))
+#let fill-lines(spacing: 7mm) = context (f-lines(spacing: spacing, stroke: style.get().grid_line_stroke))
+#let fill-mill(square_size: 10mm) = context (f-mill(square_size: square_size, stroke: style.get().grid_line_stroke))
+
+// Legacy code for compatibility with existing exams, might be removed in the future
+#let fillgrid(square_size: 5mm) = fill-grid(square_size: square_size)
 
 // Insert the content if solutions are shown, otherwise the filler
-#let if-solution-box(content, filler: block(height: 1fr, fillgrid())) = context {
+#let if-solution-box(content, filler: block(height: 1fr, fill-grid())) = context {
   let show_sol = show_solution.get()
   if show_sol {
     parbreak()
@@ -122,6 +113,7 @@
   }
 }
 
+// A question part, which can be used inside a question
 #let part(
   content,
   title: none,
@@ -134,20 +126,19 @@
 ) = {
   question_no.step(level: 2)
   preamble
-
-  box(
-    fill: heia_grey.lighten(70%),
-    inset: 1em,
-    width: 100%,
-    context (
+  context (
+    box(
+      fill: style.get().part_block_fill,
+      inset: 1em,
+      width: 100%,
       text(
         weight: "bold",
         [#labels.get().part #numbering("1.a", ..question_no.get())
           #if points > 0 [
             (#points point#if (points > 1) { [s] })
           ]#if title != none [ : #title]],
-      )
-    ),
+      ),
+    )
   )
   parbreak()
   content
@@ -159,6 +150,7 @@
   )
 }
 
+// Question body with optional multiple choice and parts.
 #let question(
   content,
   title: none,
@@ -172,11 +164,11 @@
 ) = {
   question_no.step()
   preamble
-  box(
-    fill: heia_blue.lighten(70%),
-    inset: 1em,
-    width: 100%,
-    context (
+  context (
+    box(
+      fill: style.get().question_block_fill,
+      inset: 1em,
+      width: 100%,
       text(
         weight: "bold",
         size: 1.2em,
@@ -184,8 +176,8 @@
           #if points > 0 [
             (#points point#if (points > 1) { [s] })
           ]#if title != none [ : #title]],
-      )
-    ),
+      ),
+    )
   )
   parbreak()
   content
@@ -200,6 +192,7 @@
   epilogue
 }
 
+// Internationalization helper
 #let i18n(
   label,
   value,
@@ -231,9 +224,12 @@
 }
 
 
+// Main exam template
 #let exam(
+  logo: stack(dir: ttb, v(5mm), image("img/mse-logo.svg", width: 120mm), v(2mm)),
+  school_name: [HES-SO #sym.bullet Haute Ecole spécialisée de Suisse occidentale],
   questions,
-  program: [Informatique et Systèmes de Communication],
+  program: none,
   title: text(fill: red, [Titre de l'examen]),
   type: [Travail écrit],
   date: text(fill: red, [date de l'examen]),
@@ -251,10 +247,19 @@
   solution_label: none, // e.g., [CORRIGÉ]
   solution_label_size: 80pt,
   page_break: false, // weak page break before each question
+  question_block_fill: rgb("#00609c").lighten(70%),
+  part_block_fill: rgb("#968b83").lighten(70%),
+  grid_line_stroke: 0.15mm + rgb("#00609c").lighten(75%),
 ) = {
+  style.update(s => {
+    s.question_block_fill = question_block_fill
+    s.part_block_fill = part_block_fill
+    s.grid_line_stroke = grid_line_stroke
+    return s
+  })
   i18n(
     "question",
-    part_label,
+    question_label,
     fr: [Question],
     de: [Frage],
     en: [Question],
@@ -289,15 +294,7 @@
     header-ascent: 1.5em,
     footer: stack(dir: ttb, line(length: 100%), v(3mm), stack(
       dir: ltr,
-      context {
-        if text.lang == "de" {
-          [Hochschule für Technik und Architektur Freiburg]
-        } else if text.lang == "en" {
-          [School of Engineering and Architecture of Fribourg]
-        } else {
-          [Haute école d'ingénierie et d'architecture de Fribourg]
-        }
-      },
+      school_name,
       h(1fr),
       context {
         if text.lang == "de" {
@@ -331,17 +328,8 @@
     }
   }
 
-  image("img/heia-fr-logo.svg", width: 140mm)
-  context {
-    let program_label = if text.lang == "de" {
-      [Studiengang]
-    } else if text.lang == "en" {
-      [Study Program]
-    } else {
-      [Filière]
-    }
-    box(inset: (bottom: 1em), [#program_label : #program])
-  }
+  logo
+  program
 
   context {
     let gt = grade_table.final()
@@ -516,7 +504,7 @@
   pagebreak(weak: true)
 
   for i in range(blank_pages) {
-    block(height: 1fr, fillgrid())
+    block(height: 1fr, fill-grid())
     pagebreak(weak: true)
   }
 }

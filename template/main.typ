@@ -1,15 +1,15 @@
-// Exam example for heia-fr
+// Exam example for HEIA-FR
 // Author: Jacques Supcik
-// Copyright (c) 2025 Haute école d'ingénierie et d'architecture de Fribourg
+// Copyright (c) 2026 Haute école d'ingénierie et d'architecture de Fribourg
 // SPDX-License-Identifier: CC0-1.0
 
-#import "@local/heiafr-exam:0.1.0": *
+#import "@local/hesso-exam:0.1.0": *
 #import "@preview/codelst:2.0.2": sourcecode
 
 #set text(lang: "fr", font: "Noto Sans", size: 10.8pt)
 #show raw: set text(font: "JetBrains Mono", size: 9pt, weight: 450, fill: blue)
 
-#show_solution.update(true)
+#show_solution.update(false)
 #if sys.inputs.at("solutions", default: "none") == "true" {
   show_solution.update(true)
 } else if sys.inputs.at("solutions", default: "none") == "false" {
@@ -34,12 +34,24 @@
 
 #exam(
   title: [Maîtrise des Arts Obscurs],
+  logo: block(
+    width: 100%,
+    height: 20mm,
+    [#place(left + horizon, image("img/heia-fr-logo.svg", width: 110mm))
+      #place(right + horizon, image("img/hes-so-logo.svg", width: 30mm))
+    ],
+  ),
+  school_name: [Haute école d'ingénierie et d'architecture de Fribourg],
+  program: [Filière : Informatique et Systèmes de Communication],
+  question_block_fill: rgb("#007CB7").lighten(70%),
+  part_block_fill: rgb("#ACA39A").lighten(70%),
+  grid_line_stroke: 0.15mm + rgb("#007CB7").lighten(75%),
   date: [14.11.2025],
   instructions: directives,
   documentation: documentation,
   duration: [60 minutes],
   class: [ISC-3],
-  teachers: [Jacques Supcik],
+  teachers: [Albus Dumbledore, Minerva McGonagall],
   blank_pages: 2,
   (
     include "questions/q1.typ",
