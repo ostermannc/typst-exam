@@ -1,0 +1,28 @@
+
+students = [
+  # -------------------------
+  # Order has been randomized by AI e xcept Abdelmalik that I keep at last position (high probability that he will not come)
+  # -------------------------
+  { name = "De Oliveira Valentin",           arrival_time = "12:45", exam_time = "13:00", enveloppe = 1 },
+  { name = "Vega Martin",                    arrival_time = "13:00", exam_time = "13:15", enveloppe = 2 },
+  { name = "Monnard Nicolas",                arrival_time = "13:15", exam_time = "13:30", enveloppe = 3 },
+  { name = "Gothuey Théo Benjamin",          arrival_time = "13:30", exam_time = "13:45", enveloppe = 4 },
+  { name = "Aeby Jérémy",                    arrival_time = "13:45", exam_time = "14:00", enveloppe = 5 },
+  # -------------------------
+  # PAUSE from 14h15 to 14h30
+  # -------------------------
+  { name = "Subramaniam Artchana",           arrival_time = "14:30", exam_time = "14:45", enveloppe = 6 },
+  { name = "Lipp Matthieu",                  arrival_time = "14:45", exam_time = "15:00", enveloppe = 7 },
+  { name = "Mendes Gonçalves Dilyo Marco",   arrival_time = "15:00", exam_time = "15:15", enveloppe = 8 },
+  { name = "Horo Fydanne",                   arrival_time = "15:15", exam_time = "15:30", enveloppe = 9 },
+  { name = "Broillet Mathieu",               arrival_time = "15:30", exam_time = "15:45", enveloppe = 10 },
+  # -------------------------
+  # PAUSE from 16h00 to 16h15
+  # -------------------------
+  { name = "Mottet Nicolas",                 arrival_time = "16:15", exam_time = "16:30", enveloppe = 11 },
+  { name = "Venancio Jordao Paulo",          arrival_time = "16:30", exam_time = "16:45", enveloppe = 12 },
+  { name = "Mureddu Stefano",                arrival_time = "16:45", exam_time = "17:00", enveloppe = 13 },
+  { name = "Meyer Quentin",                  arrival_time = "17:00", exam_time = "17:15", enveloppe = 14 },
+  { name = "Telitel Abdelmalik",             arrival_time = "17:15", exam_time = "17:30", enveloppe = 15 },
+  #{ name = "Schoellkopf Morimura Masami",    arrival_time = "17:30", exam_time = "17:45", enveloppe = 16 },
+]

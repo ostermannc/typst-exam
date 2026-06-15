@@ -1,0 +1,26 @@
+#---------------------------------
+# Pairs randomly generated with AI
+#---------------------------------
+
+# prog_01 volatile pas vu suffisament en cour
+# prog_09 unité de temps ?
+# use also pm_02 and pm_03 in second column
+
+
+envelopes = [
+    { no = 1,  questions = ["ble_02"     , "prog_11"] },
+    { no = 2,  questions = ["wireless_01", "pm_03"] },
+    { no = 3,  questions = ["coap_03"    , "prog_04"] },
+    { no = 4,  questions = ["mqtt_03"    , "prog_08"] },
+    { no = 5,  questions = ["mcu_01"     , "pm_02"] },
+    { no = 6,  questions = ["coap_01"    , "prog_03"] },
+    { no = 7,  questions = ["ip_01"      , "prog_10"] },
+    { no = 8,  questions = ["mqtt_01"    , "prog_07"] },
+    { no = 9,  questions = ["ble_02"     , "pm_02"] },
+    { no = 10, questions = ["wireless_01", "prog_12"] },
+    { no = 11, questions = ["coap_03"    , "prog_11"] },
+    { no = 12, questions = ["mqtt_03"    , "pm_03"] },
+    { no = 13, questions = ["mcu_01"     , "prog_08"] },
+    { no = 14, questions = ["coap_01"    , "prog_13"] },
+    { no = 15, questions = ["ip_01"      , "prog_03"] },
+]
